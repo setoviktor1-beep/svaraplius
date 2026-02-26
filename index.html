@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ŠvaraPlius – Nepriekaištinga švara jūsų namams ir biurui</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:    { DEFAULT: '#0F2340', 50: '#E8EEF6', 100: '#C5D3E8', 200: '#8FA9CC', 300: '#5A7FB0', 400: '#2E5994', 500: '#0F2340' },
+            teal:    { DEFAULT: '#00B4A0', light: '#4ECDC4', dark: '#008F7E' },
+            cream:   '#F8F9FC',
+            porcelain: '#FAFBFE',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body:    ['"DM Sans"', 'sans-serif'],
+          },
+          animation: {
+            'fade-up':    'fadeUp 0.7s ease forwards',
+            'fade-in':    'fadeIn 0.6s ease forwards',
+            'slide-left': 'slideLeft 0.8s ease forwards',
+            'float':      'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeUp:    { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+            fadeIn:    { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+            slideLeft: { '0%': { opacity: '0', transform: 'translateX(-40px)' }, '100%': { opacity: '1', transform: 'translateX(0)' } },
+            float:     { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-12px)' } },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --navy:       #0F2340;
+      --teal:       #00B4A0;
+      --teal-light: #4ECDC4;
+      --cream:      #F8F9FC;
+      --white:      #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 180, 160, 0.15);
+      box-shadow: 0 4px 30px rgba(15, 35, 64, 0.08);
+    }
+    .nav-link {
+      position: relative;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--teal);
+      transition: width 0.3s ease;
+      border-radius: 1px;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ── CTA BUTTON ── */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal) 0%, #008F7E 100%);
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      padding: 0.65rem 1.6rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 180, 160, 0.35);
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 180, 160, 0.5);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.7);
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      padding: 0.65rem 1.6rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #hero-video {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      min-width: 100%; min-height: 100%;
+      width: auto; height: auto;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(10, 28, 54, 0.82) 0%,
+        rgba(15, 35, 64, 0.70) 40%,
+        rgba(0, 90, 80, 0.40) 100%
+      );
+      z-index: 1;
+    }
+    .hero-content { position: relative; z-index: 2; }
+
+    /* Animated line accent */
+    .accent-line {
+      display: inline-block;
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-light));
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ── SECTION LABELS ── */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.6rem;
+    }
+
+    /* ── SERVICE CARDS ── */
+    .service-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2.2rem 2rem;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(0, 180, 160, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(15, 35, 64, 0.12);
+      border-color: rgba(0, 180, 160, 0.2);
+    }
+    .service-icon-wrap {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, rgba(0,180,160,0.12), rgba(78,205,196,0.08));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.4rem;
+      transition: all 0.3s ease;
+    }
+    .service-card:hover .service-icon-wrap {
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    }
+    .service-card:hover .service-icon-wrap i {
+      color: white !important;
+    }
+
+    /* ── WHY US ── */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(15, 35, 64, 0.07);
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-circle {
+      width: 32px; height: 32px;
+      min-width: 32px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* ── IMAGE PLACEHOLDER ── */
+    .img-placeholder {
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+    }
+    .img-placeholder img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .img-badge {
+      position: absolute;
+      bottom: 24px; left: -16px;
+      background: white;
+      border-radius: 16px;
+      padding: 1rem 1.4rem;
+      box-shadow: 0 12px 40px rgba(15, 35, 64, 0.18);
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+
+    /* ── TESTIMONIAL CARDS ── */
+    .testimonial-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(0, 180, 160, 0.1);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(0, 180, 160, 0.12);
+      position: absolute;
+      top: 10px; left: 20px;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(15, 35, 64, 0.1);
+      border-color: rgba(0, 180, 160, 0.25);
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a60 100%);
+    }
+    .stat-item {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: linear-gradient(135deg, #080F1C 0%, var(--navy) 100%);
+    }
+    .footer-link {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+      display: block;
+      padding: 0.2rem 0;
+    }
+    .footer-link:hover { color: var(--teal-light); }
+
+    /* ── MOBILE MENU ── */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 35, 64, 0.97);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    #mobile-menu.open { display: flex; }
+
+    /* ── DECORATIVE ELEMENTS ── */
+    .deco-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* ── DIVIDER ── */
+    .wave-divider { line-height: 0; }
+    .wave-divider svg { display: block; }
+
+    /* Delay helpers */
+    .delay-100 { transition-delay: 0.1s; }
+    .delay-200 { transition-delay: 0.2s; }
+    .delay-300 { transition-delay: 0.3s; }
+    .delay-400 { transition-delay: 0.4s; }
+    .delay-500 { transition-delay: 0.5s; }
+
+    /* Number counter style */
+    .counter-num {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════ -->
+  <nav id="navbar" class="px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center"
+             style="background: linear-gradient(135deg, #00B4A0, #4ECDC4); box-shadow: 0 4px 14px rgba(0,180,160,0.4);">
+          <i class="fa-solid fa-sparkles text-white text-sm"></i>
+        </div>
+        <span class="font-display font-700 text-xl" style="color: var(--navy); font-weight: 700;">
+          Švara<span style="color: var(--teal);">Plius</span>
+        </span>
+      </a>
+
+      <!-- Desktop nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#paslaugos"    class="nav-link" style="color: var(--navy);">Paslaugos</a>
+        <a href="#apie"         class="nav-link" style="color: var(--navy);">Apie mus</a>
+        <a href="#atsiliepimai" class="nav-link" style="color: var(--navy);">Atsiliepimai</a>
+        <a href="#kontaktai"    class="nav-link" style="color: var(--navy);">Kontaktai</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="#kontaktai" class="btn-primary hidden md:inline-flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+          Gauti pasiūlymą
+        </a>
+        <!-- Hamburger -->
+        <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-2"
+                aria-label="Atidaryti meniu">
+          <span class="block w-6 h-0.5 rounded" style="background:var(--navy); transition: all 0.3s;"></span>
+          <span class="block w-6 h-0.5 rounded" style="background:var(--navy); transition: all 0.3s;"></span>
+          <span class="block w-5 h-0.5 rounded" style="background:var(--navy); transition: all 0.3s;"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu">
+    <button id="menu-close" class="absolute top-6 right-6 text-white text-2xl"
+            aria-label="Uždaryti meniu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <a href="#paslaugos"    class="text-white text-2xl font-display font-600 hover:text-teal-400 transition-colors" onclick="closeMobileMenu()">Paslaugos</a>
+    <a href="#apie"         class="text-white text-2xl font-display font-600 hover:text-teal-400 transition-colors" onclick="closeMobileMenu()">Apie mus</a>
+    <a href="#atsiliepimai" class="text-white text-2xl font-display font-600 hover:text-teal-400 transition-colors" onclick="closeMobileMenu()">Atsiliepimai</a>
+    <a href="#kontaktai"    class="text-white text-2xl font-display font-600 hover:text-teal-400 transition-colors" onclick="closeMobileMenu()">Kontaktai</a>
+    <a href="#kontaktai" class="btn-primary mt-4 text-center inline-block" onclick="closeMobileMenu()">
+      Gauti pasiūlymą
+    </a>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       HERO SECTION
+  ══════════════════════════════════════ -->
+  <section id="hero">
+
+    <!-- Background Video -->
+    <video id="hero-video" autoplay loop muted playsinline preload="auto"
+           poster="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1920&q=80">
+      <source src="C:\Users\setov\Downloads\7533207-uhd_3840_2160_30fps.mp4" type="video/mp4" />
+      <!-- Fallback online source if local file unavailable -->
+      <source src="https://cdn.pixabay.com/video/2021/02/27/66453-517865707_large.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Decorative circles -->
+    <div class="deco-circle" style="width:500px;height:500px;top:-100px;right:-150px;background:radial-gradient(circle,rgba(0,180,160,0.15),transparent 70%);z-index:1;"></div>
+    <div class="deco-circle" style="width:300px;height:300px;bottom:-80px;left:-80px;background:radial-gradient(circle,rgba(0,180,160,0.1),transparent 70%);z-index:1;"></div>
+
+    <!-- Hero Content -->
+    <div class="hero-content text-center px-6 max-w-4xl mx-auto">
+      <div class="reveal" style="opacity:1;transform:none;">
+        <div class="accent-line mx-auto" style="animation: fadeIn 1s ease 0.3s both;"></div>
+        <p class="section-label text-white mb-4" style="opacity:0.8;animation: fadeIn 1s ease 0.4s both; fill-mode: both; animation-fill-mode: both;">
+          Profesionalus valymo servisas Lietuvoje
+        </p>
+        <h1 class="font-display text-white leading-tight mb-6"
+            style="font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 700; animation: fadeUp 0.9s ease 0.5s both; animation-fill-mode: both;">
+          Nepriekaištinga švara<br />
+          <em style="color: #4ECDC4; font-style: italic;">jūsų namams ir biurui</em>
+        </h1>
+        <p class="text-white/75 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
+           style="animation: fadeUp 0.9s ease 0.7s both; animation-fill-mode: both;">
+          Sutaupykite laiką ir mėgaukitės tobula švarumą — mūsų profesionali komanda pasirūpins viskuo,
+          kad kiekvieną dieną grįžtumėte į žydintį, gaivų namus ar biurą.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center"
+             style="animation: fadeUp 0.9s ease 0.9s both; animation-fill-mode: both;">
+          <a href="#kontaktai" class="btn-primary text-base px-8 py-3.5 flex items-center gap-2">
+            <i class="fa-solid fa-broom text-sm"></i>
+            Užsakyti valymą
+          </a>
+          <a href="#paslaugos" class="btn-outline text-base px-8 py-3.5 flex items-center gap-2">
+            Mūsų paslaugos
+            <i class="fa-solid fa-arrow-down text-sm"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
+         style="animation: float 3s ease-in-out infinite;">
+      <span class="text-white/50 text-xs tracking-widest uppercase">Slinkti žemyn</span>
+      <div class="w-px h-10 bg-gradient-to-b from-white/40 to-transparent"></div>
+    </div>
+
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       STATS BAR
+  ══════════════════════════════════════ -->
+  <section class="stats-bar">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+        <div class="stat-item reveal">
+          <div class="counter-num text-4xl text-white mb-1">800<span style="color:#4ECDC4;">+</span></div>
+          <div class="text-white/55 text-sm font-500">Patenkintų klientų</div>
+        </div>
+        <div class="stat-item reveal delay-100">
+          <div class="counter-num text-4xl text-white mb-1">7<span style="color:#4ECDC4;">+</span></div>
+          <div class="text-white/55 text-sm font-500">Metų patirties</div>
+        </div>
+        <div class="stat-item reveal delay-200">
+          <div class="counter-num text-4xl text-white mb-1">4.9<span style="color:#4ECDC4;">★</span></div>
+          <div class="text-white/55 text-sm font-500">Vidutinis įvertinimas</div>
+        </div>
+        <div class="stat-item reveal delay-300">
+          <div class="counter-num text-4xl text-white mb-1">100<span style="color:#4ECDC4;">%</span></div>
+          <div class="text-white/55 text-sm font-500">Kokybės garantija</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       SERVICES SECTION
+  ══════════════════════════════════════ -->
+  <section id="paslaugos" class="py-24 px-6" style="background: var(--cream);">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="text-center mb-16 reveal">
+        <p class="section-label">Ką mes siūlome</p>
+        <h2 class="font-display text-4xl md:text-5xl mb-4" style="font-weight:700; color: var(--navy);">
+          Mūsų paslaugos
+        </h2>
+        <p class="text-gray-500 max-w-xl mx-auto text-lg leading-relaxed">
+          Visapusiškas valymo sprendimas kiekvienai erdvei — nuo jaukių butų iki didelių komercinių patalpų.
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Card 1: Butų valymas -->
+        <div class="service-card reveal delay-100">
+          <div class="service-icon-wrap">
+            <i class="fa-solid fa-house text-2xl" style="color: var(--teal);"></i>
+          </div>
+          <h3 class="font-display text-xl font-700 mb-3" style="color: var(--navy); font-weight:700;">
+            Butų ir namų valymas
+          </h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            Reguliarus arba vienkartinis buto, namo ar kambario valymas — grindys, baldai, vonios kambariai ir virtuvė.
+          </p>
+          <a href="#kontaktai" class="inline-flex items-center gap-1.5 mt-5 text-sm font-600" style="color: var(--teal); font-weight:600;">
+            Sužinoti daugiau <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <!-- Card 2: Biurų valymas -->
+        <div class="service-card reveal delay-200">
+          <div class="service-icon-wrap">
+            <i class="fa-solid fa-building text-2xl" style="color: var(--teal);"></i>
+          </div>
+          <h3 class="font-display text-xl mb-3" style="color: var(--navy); font-weight:700;">
+            Patalpų ir biurų valymas
+          </h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            Tvarkinga darbo aplinka – padidintas darbingumas. Valome biurus, parduotuves ir kitas komercines patalpas.
+          </p>
+          <a href="#kontaktai" class="inline-flex items-center gap-1.5 mt-5 text-sm" style="color: var(--teal); font-weight:600;">
+            Sužinoti daugiau <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <!-- Card 3: Generalinis valymas -->
+        <div class="service-card reveal delay-300">
+          <div class="service-icon-wrap">
+            <i class="fa-solid fa-sparkles text-2xl" style="color: var(--teal);"></i>
+          </div>
+          <h3 class="font-display text-xl mb-3" style="color: var(--navy); font-weight:700;">
+            Generalinis valymas
+          </h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            Gilus, nuodugnus valymas — baldai, langai, lubos, sienų kampai. Idealus prieš šventes ar sezonų kaitą.
+          </p>
+          <a href="#kontaktai" class="inline-flex items-center gap-1.5 mt-5 text-sm" style="color: var(--teal); font-weight:600;">
+            Sužinoti daugiau <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <!-- Card 4: Po remonto -->
+        <div class="service-card reveal delay-400">
+          <div class="service-icon-wrap">
+            <i class="fa-solid fa-helmet-safety text-2xl" style="color: var(--teal);"></i>
+          </div>
+          <h3 class="font-display text-xl mb-3" style="color: var(--navy); font-weight:700;">
+            Valymas po remonto
+          </h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            Šaliname statybines dulkes, dažų likučius, lipnius pėdsakus — paruošiame erdvę gyvenimui ar darbui.
+          </p>
+          <a href="#kontaktai" class="inline-flex items-center gap-1.5 mt-5 text-sm" style="color: var(--teal); font-weight:600;">
+            Sužinoti daugiau <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Wave Divider -->
+  <div class="wave-divider" style="background: var(--cream);">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,60 L0,30 Q360,0 720,30 Q1080,60 1440,30 L1440,60 Z"
+            fill="white"/>
+    </svg>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       WHY CHOOSE US
+  ══════════════════════════════════════ -->
+  <section id="apie" class="py-24 px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Image side -->
+        <div class="img-placeholder reveal-left" style="height: 500px; background: linear-gradient(135deg, #E8F8F6, #C8EDE9);">
+          <img
+            src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&q=85"
+            alt="Profesionalūs valytojai darbe"
+            style="width:100%;height:100%;object-fit:cover;border-radius:24px;"
+            loading="lazy"
+          />
+          <!-- Badge overlay -->
+          <div class="img-badge">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center"
+                 style="background: linear-gradient(135deg, var(--teal), var(--teal-light));">
+              <i class="fa-solid fa-leaf text-white text-sm"></i>
+            </div>
+            <div>
+              <div class="text-xs text-gray-400 font-500">Naudojamos priemonės</div>
+              <div class="text-sm font-600" style="color:var(--navy);font-weight:600;">100% ekologiškos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text side -->
+        <div class="reveal-right">
+          <p class="section-label">Mūsų privalumai</p>
+          <h2 class="font-display text-4xl md:text-5xl mb-3 leading-tight" style="font-weight:700; color: var(--navy);">
+            Kodėl verta<br/>
+            <span style="color: var(--teal);">rinktis mus?</span>
+          </h2>
+          <p class="text-gray-500 text-lg leading-relaxed mb-8">
+            Mes ne tik valome — mes kuriame komfortą ir gerovę. Kiekvienas lankymasis
+            yra atsakomybė, kurią prisiimame su malonumu.
+          </p>
+
+          <div>
+            <div class="check-item">
+              <div class="check-circle">
+                <i class="fa-solid fa-check text-white text-xs"></i>
+              </div>
+              <div>
+                <div class="font-600 text-base mb-0.5" style="color:var(--navy);font-weight:600;">Profesionalūs darbuotojai</div>
+                <div class="text-gray-500 text-sm leading-relaxed">Patikrintas personalas su profesionaliais sertifikatais ir patirtimi.</div>
+              </div>
+            </div>
+            <div class="check-item">
+              <div class="check-circle">
+                <i class="fa-solid fa-check text-white text-xs"></i>
+              </div>
+              <div>
+                <div class="font-600 text-base mb-0.5" style="color:var(--navy);font-weight:600;">Ekologiškos valymo priemonės</div>
+                <div class="text-gray-500 text-sm leading-relaxed">Naudojame tik saugias, aplinkai nekenksmingas priemones — be šiurkščių chemikalų.</div>
+              </div>
+            </div>
+            <div class="check-item">
+              <div class="check-circle">
+                <i class="fa-solid fa-check text-white text-xs"></i>
+              </div>
+              <div>
+                <div class="font-600 text-base mb-0.5" style="color:var(--navy);font-weight:600;">Lankstus grafikas</div>
+                <div class="text-gray-500 text-sm leading-relaxed">Dirbame tada, kada jums patogu — rytais, vakarais, savaitgaliais.</div>
+              </div>
+            </div>
+            <div class="check-item">
+              <div class="check-circle">
+                <i class="fa-solid fa-check text-white text-xs"></i>
+              </div>
+              <div>
+                <div class="font-600 text-base mb-0.5" style="color:var(--navy);font-weight:600;">100% kokybės garantija</div>
+                <div class="text-gray-500 text-sm leading-relaxed">Nepatenkinti rezultatu? Grįžtame ir ištaisome nemokamai — be klausimų.</div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#kontaktai" class="btn-primary inline-flex items-center gap-2 mt-10">
+            <i class="fa-solid fa-phone-volume text-xs"></i>
+            Susisiekti dabar
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       PROCESS SECTION (BONUS)
+  ══════════════════════════════════════ -->
+  <section class="py-20 px-6" style="background: var(--cream);">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="section-label">Paprastas procesas</p>
+        <h2 class="font-display text-4xl font-700 mb-3" style="color:var(--navy);font-weight:700;">
+          Kaip tai veikia?
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center reveal delay-100">
+          <div class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center text-2xl font-display font-700 text-white"
+               style="background: linear-gradient(135deg, var(--teal), var(--teal-light)); font-weight:700;">1</div>
+          <h3 class="font-600 text-lg mb-2" style="color:var(--navy);font-weight:600;">Susisiekite su mumis</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Parašykite ar paskambinkite — kartu aptarsime jūsų poreikius ir pageidavimus.</p>
+        </div>
+        <div class="text-center reveal delay-200">
+          <div class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center text-2xl font-display font-700 text-white"
+               style="background: linear-gradient(135deg, var(--teal), var(--teal-light)); font-weight:700;">2</div>
+          <h3 class="font-600 text-lg mb-2" style="color:var(--navy);font-weight:600;">Gaukite individualų pasiūlymą</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Apskaičiuosime kainą pagal plotą, paslaugų apimtį ir dažnumą.</p>
+        </div>
+        <div class="text-center reveal delay-300">
+          <div class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center text-2xl font-display font-700 text-white"
+               style="background: linear-gradient(135deg, var(--teal), var(--teal-light)); font-weight:700;">3</div>
+          <h3 class="font-600 text-lg mb-2" style="color:var(--navy);font-weight:600;">Mėgaukitės švara</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Mūsų komanda atvyksta ir atlieka darbą — jums tereikia mėgautis rezultatu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       TESTIMONIALS
+  ══════════════════════════════════════ -->
+  <section id="atsiliepimai" class="py-24 px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-16 reveal">
+        <p class="section-label">Atsiliepimai</p>
+        <h2 class="font-display text-4xl md:text-5xl mb-4" style="font-weight:700; color: var(--navy);">
+          Ką sako mūsų klientai
+        </h2>
+        <p class="text-gray-500 max-w-xl mx-auto text-lg">
+          Tikros patirtys iš tikrų žmonių — tai geriausias mūsų darbo įvertinimas.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card reveal delay-100">
+          <div class="flex mb-4 pt-6">
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+          </div>
+          <p class="text-gray-600 leading-relaxed mb-6 text-sm">
+            „Nuostabi paslauga! Grįžau namo po darbo ir negalėjau patikėti — viskas blizgėjo kaip nauja. Komanda labai profesionali ir mandagi. Tikrai rekomenduosiu draugams!"
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-600"
+                 style="background: linear-gradient(135deg, var(--teal), var(--teal-light)); font-weight:600;">JM</div>
+            <div>
+              <div class="font-600 text-sm" style="color:var(--navy); font-weight:600;">Jonas M.</div>
+              <div class="text-gray-400 text-xs">Vilnius, Privatus klientas</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card reveal delay-200">
+          <div class="flex mb-4 pt-6">
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+          </div>
+          <p class="text-gray-600 leading-relaxed mb-6 text-sm">
+            „Naudojame ŠvaraPlius mūsų biuro valymui jau daugiau nei metus. Puikus lankstumas, punktualumas ir visada žibantis rezultatas. Labai patenkinti bendradarbiavimu!"
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-600"
+                 style="background: linear-gradient(135deg, #5B8DEF, #3B6DE0); font-weight:600;">LK</div>
+            <div>
+              <div class="font-600 text-sm" style="color:var(--navy); font-weight:600;">Laura K.</div>
+              <div class="text-gray-400 text-xs">Kaunas, Biuro vadovė</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card reveal delay-300">
+          <div class="flex mb-4 pt-6">
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+            <i class="fa-solid fa-star-half-stroke text-amber-400 text-sm"></i>
+          </div>
+          <p class="text-gray-600 leading-relaxed mb-6 text-sm">
+            „Užsakiau generalinį valymą prieš persikrausčiant. Darbas atliktas pavyzdingai — net kampai ir lubos buvo išvalyti. Kaina sąžininga, o rezultatas viršijo lūkesčius."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-600"
+                 style="background: linear-gradient(135deg, #A67CE0, #8B5CF6); font-weight:600;">AP</div>
+            <div>
+              <div class="font-600 text-sm" style="color:var(--navy); font-weight:600;">Andrius P.</div>
+              <div class="text-gray-400 text-xs">Klaipėda, Namų savininkas</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Trust badges -->
+      <div class="flex flex-wrap justify-center gap-6 mt-14 reveal">
+        <div class="flex items-center gap-2 text-gray-400 text-sm">
+          <i class="fa-solid fa-shield-check" style="color:var(--teal);"></i>
+          Apdrausti darbai
+        </div>
+        <div class="w-px h-5 bg-gray-200 hidden md:block self-center"></div>
+        <div class="flex items-center gap-2 text-gray-400 text-sm">
+          <i class="fa-solid fa-award" style="color:var(--teal);"></i>
+          Sertifikuoti specialistai
+        </div>
+        <div class="w-px h-5 bg-gray-200 hidden md:block self-center"></div>
+        <div class="flex items-center gap-2 text-gray-400 text-sm">
+          <i class="fa-solid fa-lock" style="color:var(--teal);"></i>
+          Konfidencialumas garantuotas
+        </div>
+        <div class="w-px h-5 bg-gray-200 hidden md:block self-center"></div>
+        <div class="flex items-center gap-2 text-gray-400 text-sm">
+          <i class="fa-solid fa-rotate-left" style="color:var(--teal);"></i>
+          Nemokamas pataisymas
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       CTA BAND
+  ══════════════════════════════════════ -->
+  <section class="py-20 px-6 text-white relative overflow-hidden"
+           style="background: linear-gradient(135deg, var(--navy) 0%, #1a3a60 50%, #0d3030 100%);">
+    <div class="deco-circle" style="width:600px;height:600px;top:-200px;right:-200px;background:radial-gradient(circle,rgba(0,180,160,0.15),transparent 70%);"></div>
+    <div class="deco-circle" style="width:400px;height:400px;bottom:-150px;left:-100px;background:radial-gradient(circle,rgba(0,180,160,0.1),transparent 70%);"></div>
+    <div class="max-w-3xl mx-auto text-center relative z-10 reveal">
+      <p class="section-label" style="color: #4ECDC4; opacity:0.9;">Pirmasis žingsnis</p>
+      <h2 class="font-display text-4xl md:text-5xl mb-5" style="font-weight:700;">
+        Pasiruošę švariai pradžiai?
+      </h2>
+      <p class="text-white/65 text-lg mb-10 leading-relaxed">
+        Susisiekite su mumis šiandien ir gaukite nemokamą pasiūlymą. Be jokių įsipareigojimų.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#kontaktai" class="btn-primary text-base px-8 py-3.5 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-envelope text-sm"></i>
+          Gauti nemokamą pasiūlymą
+        </a>
+        <a href="tel:+37060000000" class="btn-outline text-base px-8 py-3.5 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-phone text-sm"></i>
+          +370 600 00000
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       CONTACT SECTION
+  ══════════════════════════════════════ -->
+  <section id="kontaktai" class="py-24 px-6 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="section-label">Susisiekite</p>
+        <h2 class="font-display text-4xl md:text-5xl mb-4" style="font-weight:700; color:var(--navy);">
+          Parašykite mums
+        </h2>
+        <p class="text-gray-500 text-lg max-w-lg mx-auto">
+          Užpildykite formą ir mes susisieksime per 24 valandas su individualiu pasiūlymu.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
+
+        <!-- Contact Info -->
+        <div class="lg:col-span-2 reveal-left">
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                   style="background: linear-gradient(135deg, rgba(0,180,160,0.12), rgba(78,205,196,0.08));">
+                <i class="fa-solid fa-phone" style="color:var(--teal);"></i>
+              </div>
+              <div>
+                <div class="text-xs text-gray-400 uppercase tracking-wider mb-0.5">Telefonas</div>
+                <a href="tel:+37060000000" class="font-600 text-base hover:underline" style="color:var(--navy);font-weight:600;">+370 600 00000</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                   style="background: linear-gradient(135deg, rgba(0,180,160,0.12), rgba(78,205,196,0.08));">
+                <i class="fa-solid fa-envelope" style="color:var(--teal);"></i>
+              </div>
+              <div>
+                <div class="text-xs text-gray-400 uppercase tracking-wider mb-0.5">El. paštas</div>
+                <a href="mailto:info@svaraplius.lt" class="font-600 text-base hover:underline" style="color:var(--navy);font-weight:600;">info@svaraplius.lt</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                   style="background: linear-gradient(135deg, rgba(0,180,160,0.12), rgba(78,205,196,0.08));">
+                <i class="fa-solid fa-clock" style="color:var(--teal);"></i>
+              </div>
+              <div>
+                <div class="text-xs text-gray-400 uppercase tracking-wider mb-0.5">Darbo laikas</div>
+                <div class="font-600 text-sm" style="color:var(--navy);font-weight:600;">Pr–Pt: 8:00–18:00</div>
+                <div class="text-gray-400 text-sm">Šeštadienis: 9:00–15:00</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                   style="background: linear-gradient(135deg, rgba(0,180,160,0.12), rgba(78,205,196,0.08));">
+                <i class="fa-solid fa-location-dot" style="color:var(--teal);"></i>
+              </div>
+              <div>
+                <div class="text-xs text-gray-400 uppercase tracking-wider mb-0.5">Aptarnaujamos zonos</div>
+                <div class="font-600 text-sm" style="color:var(--navy);font-weight:600;">Vilnius, Kaunas, Klaipėda</div>
+                <div class="text-gray-400 text-sm">ir apylinkės</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="lg:col-span-3 reveal-right">
+          <form class="space-y-5"
+                style="background: var(--cream); padding: 2rem; border-radius: 20px; border: 1px solid rgba(0,180,160,0.1);"
+                onsubmit="handleFormSubmit(event)">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-600 mb-1.5 uppercase tracking-wider" style="color:var(--navy);font-weight:600;">Vardas</label>
+                <input type="text" placeholder="Jūsų vardas" required
+                       class="w-full px-4 py-3 rounded-xl border bg-white text-sm transition-all focus:outline-none"
+                       style="border-color: rgba(15,35,64,0.12); color:var(--navy);"
+                       onfocus="this.style.borderColor='var(--teal)'; this.style.boxShadow='0 0 0 3px rgba(0,180,160,0.1)';"
+                       onblur="this.style.borderColor='rgba(15,35,64,0.12)'; this.style.boxShadow='none';" />
+              </div>
+              <div>
+                <label class="block text-xs font-600 mb-1.5 uppercase tracking-wider" style="color:var(--navy);font-weight:600;">El. paštas</label>
+                <input type="email" placeholder="jusu@email.lt" required
+                       class="w-full px-4 py-3 rounded-xl border bg-white text-sm transition-all focus:outline-none"
+                       style="border-color: rgba(15,35,64,0.12); color:var(--navy);"
+                       onfocus="this.style.borderColor='var(--teal)'; this.style.boxShadow='0 0 0 3px rgba(0,180,160,0.1)';"
+                       onblur="this.style.borderColor='rgba(15,35,64,0.12)'; this.style.boxShadow='none';" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-600 mb-1.5 uppercase tracking-wider" style="color:var(--navy);font-weight:600;">Telefono nr.</label>
+              <input type="tel" placeholder="+370 600 00000"
+                     class="w-full px-4 py-3 rounded-xl border bg-white text-sm transition-all focus:outline-none"
+                     style="border-color: rgba(15,35,64,0.12); color:var(--navy);"
+                     onfocus="this.style.borderColor='var(--teal)'; this.style.boxShadow='0 0 0 3px rgba(0,180,160,0.1)';"
+                     onblur="this.style.borderColor='rgba(15,35,64,0.12)'; this.style.boxShadow='none';" />
+            </div>
+            <div>
+              <label class="block text-xs font-600 mb-1.5 uppercase tracking-wider" style="color:var(--navy);font-weight:600;">Paslauga</label>
+              <select class="w-full px-4 py-3 rounded-xl border bg-white text-sm transition-all focus:outline-none appearance-none cursor-pointer"
+                      style="border-color: rgba(15,35,64,0.12); color:var(--navy);"
+                      onfocus="this.style.borderColor='var(--teal)'; this.style.boxShadow='0 0 0 3px rgba(0,180,160,0.1)';"
+                      onblur="this.style.borderColor='rgba(15,35,64,0.12)'; this.style.boxShadow='none';">
+                <option value="">Pasirinkite paslaugą...</option>
+                <option>Butų ir namų valymas</option>
+                <option>Patalpų ir biurų valymas</option>
+                <option>Generalinis valymas</option>
+                <option>Valymas po remonto</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-600 mb-1.5 uppercase tracking-wider" style="color:var(--navy);font-weight:600;">Žinutė</label>
+              <textarea rows="4" placeholder="Aprašykite savo poreikius..."
+                        class="w-full px-4 py-3 rounded-xl border bg-white text-sm transition-all focus:outline-none resize-none"
+                        style="border-color: rgba(15,35,64,0.12); color:var(--navy);"
+                        onfocus="this.style.borderColor='var(--teal)'; this.style.boxShadow='0 0 0 3px rgba(0,180,160,0.1)';"
+                        onblur="this.style.borderColor='rgba(15,35,64,0.12)'; this.style.boxShadow='none';"></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full py-3.5 flex items-center justify-center gap-2 text-base">
+              <i class="fa-solid fa-paper-plane text-sm"></i>
+              Siųsti užklausą
+            </button>
+          </form>
+          <!-- Success message (hidden by default) -->
+          <div id="form-success" class="hidden mt-4 p-4 rounded-xl text-center"
+               style="background: rgba(0,180,160,0.1); border: 1px solid rgba(0,180,160,0.3); color: var(--teal);">
+            <i class="fa-solid fa-circle-check text-xl mb-2 block"></i>
+            <strong>Ačiū!</strong> Jūsų užklausa gauta. Susisieksime per 24 val.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="max-w-7xl mx-auto px-6 pt-16 pb-8">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+        <!-- About -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 rounded-xl flex items-center justify-center"
+                 style="background: linear-gradient(135deg, var(--teal), var(--teal-light));">
+              <i class="fa-solid fa-sparkles text-white text-xs"></i>
+            </div>
+            <span class="font-display text-lg text-white font-700" style="font-weight:700;">
+              Švara<span style="color: var(--teal-light);">Plius</span>
+            </span>
+          </div>
+          <p class="text-white/50 text-sm leading-relaxed mb-5">
+            Profesionalus valymo servisas Lietuvoje. Teikiame butų, namų, biurų ir komercinių patalpų valymo paslaugas su kokybės garantija.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center transition-all hover:opacity-80"
+               style="background:rgba(255,255,255,0.08);" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f text-white text-xs"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center transition-all hover:opacity-80"
+               style="background:rgba(255,255,255,0.08);" aria-label="Instagram">
+              <i class="fa-brands fa-instagram text-white text-xs"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center transition-all hover:opacity-80"
+               style="background:rgba(255,255,255,0.08);" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in text-white text-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white text-sm font-600 uppercase tracking-wider mb-5" style="font-weight:600;">Greiti nuorodos</h4>
+          <nav class="space-y-1">
+            <a href="#paslaugos"    class="footer-link">Mūsų paslaugos</a>
+            <a href="#apie"         class="footer-link">Apie mus</a>
+            <a href="#atsiliepimai" class="footer-link">Atsiliepimai</a>
+            <a href="#kontaktai"    class="footer-link">Kontaktai</a>
+            <a href="#kontaktai"    class="footer-link">Gauti pasiūlymą</a>
+          </nav>
+        </div>
+
+        <!-- Services Links -->
+        <div>
+          <h4 class="text-white text-sm font-600 uppercase tracking-wider mb-5" style="font-weight:600;">Paslaugos</h4>
+          <nav class="space-y-1">
+            <a href="#paslaugos" class="footer-link">Butų ir namų valymas</a>
+            <a href="#paslaugos" class="footer-link">Biurų valymas</a>
+            <a href="#paslaugos" class="footer-link">Generalinis valymas</a>
+            <a href="#paslaugos" class="footer-link">Valymas po remonto</a>
+          </nav>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h4 class="text-white text-sm font-600 uppercase tracking-wider mb-5" style="font-weight:600;">Kontaktai</h4>
+          <div class="space-y-3">
+            <a href="tel:+37060000000" class="flex items-center gap-2.5 group">
+              <i class="fa-solid fa-phone text-xs" style="color:var(--teal-light);"></i>
+              <span class="footer-link">+370 600 00000</span>
+            </a>
+            <a href="mailto:info@svaraplius.lt" class="flex items-center gap-2.5 group">
+              <i class="fa-solid fa-envelope text-xs" style="color:var(--teal-light);"></i>
+              <span class="footer-link">info@svaraplius.lt</span>
+            </a>
+            <div class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-xs mt-1" style="color:var(--teal-light);"></i>
+              <span class="text-white/50 text-sm">Vilnius, Kaunas,<br/>Klaipėda ir apylinkės</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i class="fa-solid fa-clock text-xs mt-1" style="color:var(--teal-light);"></i>
+              <span class="text-white/50 text-sm">Pr–Pt 8:00–18:00<br/>Šeštadienis 9:00–15:00</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-white/35 text-sm">
+          © 2026 ŠvaraPlius. Visos teisės saugomos.
+        </p>
+        <div class="flex gap-5">
+          <a href="#" class="text-white/35 text-xs hover:text-white/60 transition-colors">Privatumo politika</a>
+          <a href="#" class="text-white/35 text-xs hover:text-white/60 transition-colors">Taisyklės</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════ -->
+  <script>
+    // ── Navbar scroll effect ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ── Mobile Menu ──
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuClose  = document.getElementById('menu-close');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    menuClose.addEventListener('click', () => closeMobileMenu());
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ── Scroll Reveal ──
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Form submit ──
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const successMsg = document.getElementById('form-success');
+      e.target.style.display = 'none';
+      successMsg.classList.remove('hidden');
+    }
+
+    // ── Navbar text color: white in hero, dark elsewhere ──
+    const heroSection = document.getElementById('hero');
+    const navLinks    = document.querySelectorAll('.nav-link');
+
+    const heroObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const inHero = entry.isIntersecting;
+        navLinks.forEach(l => {
+          l.style.color = inHero && !navbar.classList.contains('scrolled')
+            ? 'rgba(255,255,255,0.9)' : 'var(--navy)';
+        });
+      });
+    }, { threshold: 0.3 });
+
+    heroObserver.observe(heroSection);
+
+    // ── Update nav link colors on scroll ──
+    window.addEventListener('scroll', () => {
+      const heroBottom = heroSection.getBoundingClientRect().bottom;
+      const pastHero   = heroBottom < 0;
+      navLinks.forEach(l => {
+        l.style.color = pastHero ? 'var(--navy)' : 'rgba(255,255,255,0.9)';
+      });
+    });
+
+    // Init hero state
+    navLinks.forEach(l => l.style.color = 'rgba(255,255,255,0.9)');
+
+    // ── Counter animation ──
+    const counters = document.querySelectorAll('.counter-num');
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '0';
+          setTimeout(() => {
+            entry.target.style.transition = 'opacity 0.5s ease';
+            entry.target.style.opacity = '1';
+          }, 100);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObserver.observe(c));
+  </script>
+
+</body>
+</html>
